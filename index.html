@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>آپ کو پاکستان مبارک ہو  </title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    color:white;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #08764c 0%,
+            #043c28 30%,
+            #011b10 65%,
+            #000805 100%
+        );
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+#stars,
+#particles,
+#fireworks{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+#stars{
+    z-index:0;
+}
+
+#particles{
+    z-index:1;
+}
+
+#fireworks{
+    z-index:50;
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.star{
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    border-radius:50%;
+
+    background:white;
+
+    animation:
+        twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.15;
+        transform:scale(.5);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+
+/* =========================================================
+   FLOATING PARTICLES
+========================================================= */
+
+.particle{
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#9affd0;
+
+    box-shadow:
+        0 0 12px #00ff9d;
+
+    animation:
+        floating 8s linear infinite;
+}
+
+@keyframes floating{
+
+    0%{
+        transform:
+            translateY(110vh)
+            translateX(0);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    85%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:
+            translateY(-15vh)
+            translateX(80px);
+
+        opacity:0;
+    }
+}
+
+
+/* =========================================================
+   PAKISTAN FLAG STRIPE
+========================================================= */
+
+.flag{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    z-index:100;
+}
+
+.flag-white{
+    height:5px;
+    background:white;
+}
+
+.flag-green{
+    height:6px;
+    background:#00b875;
+}
+
+
+/* =========================================================
+   SCREENS
+========================================================= */
+
+.screen{
+    position:fixed;
+
+    inset:0;
+
+    z-index:10;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.hidden{
+    opacity:0;
+
+    pointer-events:none;
+
+    transform:
+        scale(1.12);
+}
+
+
+/* =========================================================
+   CRESCENT
+========================================================= */
+
+.moon{
+    position:relative;
+
+    width:115px;
+    height:115px;
+
+    margin-bottom:22px;
+
+    filter:
+        drop-shadow(
+            0 0 22px
+            rgba(255,255,255,.4)
+        );
+}
+
+.moon-main{
+    position:absolute;
+
+    width:115px;
+    height:115px;
+
+    border-radius:50%;
+
+    background:white;
+}
+
+.moon-cut{
+    position:absolute;
+
+    width:110px;
+    height:110px;
+
+    border-radius:50%;
+
+    background:#043c28;
+
+    left:32px;
+    top:-12px;
+}
+
+.moon-star{
+    position:absolute;
+
+    left:88px;
+    top:29px;
+
+    font-size:34px;
+
+    color:white;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.urdu-intro{
+
+    direction:rtl;
+
+    font-family:
+        "Noto Nastaliq Urdu",
+        "Jameel Noori Nastaleeq",
+        serif;
+
+    font-size:
+        clamp(30px,5vw,55px);
+
+    color:white;
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,.25),
+        0 0 50px rgba(0,255,150,.2);
+
+    animation:
+        introAppear 2s ease;
+}
+
+@keyframes introAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.intro-line{
+
+    margin-top:12px;
+
+    color:#9decc8;
+
+    font-size:13px;
+
+    letter-spacing:4px;
+
+    opacity:.8;
+}
+
+
+/* =========================================================
+   ENTER BUTTON
+========================================================= */
+
+.enter{
+
+    margin-top:42px;
+
+    padding:17px 42px;
+
+    border-radius:50px;
+
+    border:
+        1px solid #52e6aa;
+
+    background:
+        linear-gradient(
+            135deg,
+            #08794c,
+            #03452c
+        );
+
+    color:white;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 25px
+        rgba(0,255,160,.2);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.enter:hover{
+
+    transform:
+        scale(1.08);
+
+    box-shadow:
+        0 0 45px
+        rgba(0,255,160,.5);
+}
+
+.enter:active{
+
+    transform:
+        scale(.96);
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+#musicButton{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:200;
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    border:
+        1px solid #55e5aa;
+
+    background:
+        rgba(3,50,32,.9);
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 20px
+        rgba(0,255,160,.2);
+
+    transition:.3s;
+}
+
+#musicButton:hover{
+
+    transform:
+        scale(1.12);
+
+    box-shadow:
+        0 0 30px
+        rgba(0,255,160,.5);
+}
+
+
+/* =========================================================
+   EXPERIENCE SCREEN
+========================================================= */
+
+#experience{
+
+    justify-content:
+        flex-start;
+
+    padding-top:70px;
+
+    overflow-y:auto;
+}
+
+.top-title{
+
+    direction:rtl;
+
+    font-family:
+        "Noto Nastaliq Urdu",
+        "Jameel Noori Nastaleeq",
+        serif;
+
+    font-size:
+        clamp(26px,4vw,42px);
+
+    color:#eafff5;
+}
+
+.small-title{
+
+    margin-top:8px;
+
+    color:#7dddb1;
+
+    letter-spacing:4px;
+
+    font-size:11px;
+}
+
+
+/* =========================================================
+   CARD AREA
+========================================================= */
+
+.card-area{
+
+    width:
+        min(850px,90%);
+
+    height:420px;
+
+    margin-top:30px;
+
+    position:relative;
+
+    perspective:1200px;
+}
+
+
+/* =========================================================
+   MYSTERY CARD
+========================================================= */
+
+.mystery-card{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:28px;
+
+    border:
+        1px solid
+        rgba(105,241,183,.7);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8,93,59,.97),
+            rgba(1,31,20,.98)
+        );
+
+    box-shadow:
+
+        0 35px 100px
+        rgba(0,0,0,.6),
+
+        0 0 50px
+        rgba(0,255,160,.12);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    padding:35px;
+
+    overflow:hidden;
+
+    animation:
+        cardIn .9s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes cardIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            rotateY(-80deg)
+            translateX(100px)
+            scale(.8);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            rotateY(0)
+            translateX(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   CARD GLOW
+========================================================= */
+
+.mystery-card:before{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,160,.14),
+            transparent 70%
+        );
+
+    top:-160px;
+    right:-100px;
+
+    animation:
+        glowMove 5s infinite alternate;
+}
+
+@keyframes glowMove{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-70px,50px);
+    }
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.card-number{
+
+    color:#61e8b0;
+
+    letter-spacing:5px;
+
+    font-size:11px;
+
+    font-weight:bold;
+}
+
+.question{
+
+    direction:rtl;
+
+    font-family:
+        "Noto Nastaliq Urdu",
+        "Jameel Noori Nastaleeq",
+        serif;
+
+    font-size:
+        clamp(24px,4vw,38px);
+
+    line-height:1.8;
+
+    max-width:720px;
+
+    margin-top:25px;
+
+    text-shadow:
+        0 0 20px
+        rgba(255,255,255,.1);
+}
+
+
+/* =========================================================
+   REVEAL BUTTON
+========================================================= */
+
+.reveal{
+
+    margin-top:22px;
+
+    border:
+        1px solid #45dda3;
+
+    background:
+        #075d3d;
+
+    color:white;
+
+    padding:
+        12px 28px;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.reveal:hover{
+
+    background:#0a8153;
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,255,160,.2);
+}
+
+
+/* =========================================================
+   ANSWER
+========================================================= */
+
+.answer{
+
+    direction:rtl;
+
+    font-family:
+        "Noto Nastaliq Urdu",
+        "Jameel Noori Nastaleeq",
+        serif;
+
+    max-width:700px;
+
+    margin-top:25px;
+
+    font-size:20px;
+
+    line-height:2;
+
+    color:#caffea;
+
+    opacity:0;
+
+    transform:
+        translateY(20px);
+
+    transition:
+        opacity .8s,
+        transform .8s;
+}
+
+.answer.show{
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   NEXT BUTTON
+========================================================= */
+
+.next{
+
+    margin-top:20px;
+
+    padding:
+        11px 25px;
+
+    border:
+        1px solid #49dda4;
+
+    background:
+        transparent;
+
+    color:#8cefc2;
+
+    cursor:pointer;
+
+    border-radius:30px;
+
+    opacity:0;
+
+    transition:.5s;
+}
+
+.next.show{
+
+    opacity:1;
+}
+
+.next:hover{
+
+    background:
+        rgba(0,255,160,.1);
+
+    transform:
+        translateY(-3px);
+}
+
+
+/* =========================================================
+   FINAL SCREEN
+========================================================= */
+
+.final{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:150;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(5,101,65,.9),
+            rgba(0,8,5,.99)
+        );
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        opacity 2s;
+}
+
+.final.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.final-flag{
+
+    font-size:80px;
+
+    animation:
+        finalFloat 3s
+        ease-in-out
+        infinite;
+}
+
+@keyframes finalFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-14px);
+    }
+}
+
+.final-text{
+
+    margin-top:25px;
+
+    font-family:Georgia,serif;
+
+    font-size:
+        clamp(38px,8vw,85px);
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+    color:white;
+
+    text-shadow:
+
+        0 0 20px
+        rgba(255,255,255,.4),
+
+        0 0 60px
+        rgba(0,255,160,.35);
+
+    animation:
+        finalText 2s ease;
+}
+
+@keyframes finalText{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            scale(.6);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            scale(1);
+    }
+}
+
+.final-urdu{
+
+    margin-top:18px;
+
+    direction:rtl;
+
+    font-family:
+        "Noto Nastaliq Urdu",
+        "Jameel Noori Nastaleeq",
+        serif;
+
+    font-size:30px;
+
+    color:#a9f5d1;
+}
+
+
+/* =========================================================
+   FIREWORKS
+========================================================= */
+
+.firework{
+
+    position:fixed;
+
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    animation:
+        explode 1.3s
+        ease-out
+        forwards;
+}
+
+@keyframes explode{
+
+    to{
+
+        transform:
+            translate(
+                calc(var(--x) * 1px),
+                calc(var(--y) * 1px)
+            )
+            scale(.1);
+
+        opacity:0;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    body{
+        overflow:auto;
+    }
+
+    #experience{
+
+        position:absolute;
+
+        min-height:100vh;
+
+        padding-bottom:40px;
+    }
+
+    .card-area{
+
+        height:440px;
+    }
+
+    .mystery-card{
+
+        padding:22px;
+    }
+
+    .question{
+
+        font-size:23px;
+    }
+
+    .answer{
+
+        font-size:17px;
+    }
+
+    .final-text{
+
+        font-size:36px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     FLAG
+========================================================= -->
+
+<div class="flag">
+
+    <div class="flag-white"></div>
+
+    <div class="flag-green"></div>
+
+</div>
+
+
+<!-- =========================================================
+     BACKGROUND
+========================================================= -->
+
+<div id="stars"></div>
+
+<div id="particles"></div>
+
+<div id="fireworks"></div>
+
+
+<!-- =========================================================
+     MUSIC
+========================================================= -->
+
+<audio
+    id="bgMusic"
+    loop
+    preload="auto">
+
+    <source
+        src="song.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- =========================================================
+     MUSIC BUTTON
+========================================================= -->
+
+<button
+    id="musicButton"
+    onclick="toggleMusic()">
+
+    🔊
+
+</button>
+
+
+<!-- =========================================================
+     OPENING SCREEN
+========================================================= -->
+
+<section
+    id="intro"
+    class="screen">
+
+
+    <div class="moon">
+
+        <div class="moon-main"></div>
+
+        <div class="moon-cut"></div>
+
+        <div class="moon-star">
+            ★
+        </div>
+
+    </div>
+
+
+    <div class="urdu-intro">
+
+        آپ کو پاکستان مبارک ہو
+
+    </div>
+
+
+    <div class="intro-line">
+
+        A JOURNEY OF PRIDE • UNITY • FREEDOM
+
+    </div>
+
+
+    <button
+        class="enter"
+        onclick="startExperience()">
+
+        ENTER THE EXPERIENCE
+
+    </button>
+
+
+</section>
+
+
+<!-- =========================================================
+     MYSTERY EXPERIENCE
+========================================================= -->
+
+<section
+    id="experience"
+    class="screen hidden">
+
+
+    <div class="top-title">
+
+        ایک راز سے دوسرے راز تک...
+
+    </div>
+
+
+    <div class="small-title">
+
+        DISCOVER • WONDER • REMEMBER
+
+    </div>
+
+
+    <div class="card-area">
+
+
+        <div
+            class="mystery-card"
+            id="card">
+
+
+            <div
+                class="card-number"
+                id="number">
+
+                MYSTERY 01
+
+            </div>
+
+
+            <div
+                class="question"
+                id="question">
+
+            </div>
+
+
+            <button
+                class="reveal"
+                id="reveal"
+                onclick="revealAnswer()">
+
+                راز کھولیں
+
+            </button>
+
+
+            <div
+                class="answer"
+                id="answer">
+
+            </div>
+
+
+            <button
+                class="next"
+                id="next"
+                onclick="nextMystery()">
+
+                اگلا راز ✦
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL
+========================================================= -->
+
+<section
+    id="final"
+    class="final">
+
+
+    <div class="final-flag">
+
+        🇵🇰
+
+    </div>
+
+
+    <div class="final-text">
+
+        HAPPY INDEPENDENCE DAY
+
+    </div>
+
+
+    <div class="final-urdu">
+
+        یومِ آزادی مبارک
+
+    </div>
+
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   CREATE STARS
+========================================================= */
+
+const stars =
+    document.getElementById("stars");
+
+for(let i=0;i<130;i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className="star";
+
+    star.style.left =
+        Math.random()*100+"%";
+
+    star.style.top =
+        Math.random()*100+"%";
+
+    star.style.animationDelay =
+        Math.random()*3+"s";
+
+    stars.appendChild(star);
+}
+
+
+/* =========================================================
+   CREATE FLOATING PARTICLES
+========================================================= */
+
+const particles =
+    document.getElementById("particles");
+
+for(let i=0;i<65;i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className=
+        "particle";
+
+    particle.style.left =
+        Math.random()*100+"%";
+
+    particle.style.animationDuration =
+        (6+Math.random()*8)+"s";
+
+    particle.style.animationDelay =
+        Math.random()*8+"s";
+
+    particles.appendChild(particle);
+}
+
+
+/* =========================================================
+   MUSIC
+========================================================= */
+
+const music =
+    document.getElementById("bgMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+music.volume=0.55;
+
+
+/* =========================================================
+   START EXPERIENCE
+========================================================= */
+
+function startExperience(){
+
+    /*
+       Browser music policy:
+       Music starts after the visitor clicks
+       the button, which is allowed by browsers.
+    */
+
+    music.play()
+        .then(()=>{
+
+            musicButton.textContent="🔊";
+
+        })
+        .catch(()=>{
+
+            musicButton.textContent="🔇";
+
+        });
+
+
+    createFireworks(7);
+
+
+    document
+        .getElementById("intro")
+        .classList.add("hidden");
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("experience")
+            .classList.remove("hidden");
+
+
+        showMystery();
+
+    },900);
+}
+
+
+/* =========================================================
+   MUSIC ON / OFF
+========================================================= */
+
+function toggleMusic(){
+
+    if(music.paused){
+
+        music.play();
+
+        musicButton.textContent="🔊";
+
+    }else{
+
+        music.pause();
+
+        musicButton.textContent="🔇";
+
+    }
+}
+
+
+/* =========================================================
+   MYSTERIES
+========================================================= */
+
+const mysteries=[
+
+
+    {
+
+        q:
+        "وہ کون سا خواب تھا جس نے ایک پوری قوم کو ایک نئی منزل دکھائی؟",
+
+        a:
+        "یہ صرف زمین حاصل کرنے کا خواب نہیں تھا — یہ ایک ایسی جگہ کا خواب تھا جہاں ایک قوم اپنی شناخت، ثقافت اور آزادی کے ساتھ اپنے مستقبل کا فیصلہ خود کر سکے۔"
+
+    },
+
+
+    {
+
+        q:
+        "اگر آپ 14 اگست 1947 کی صبح وہاں موجود ہوتے تو آپ کے سامنے کیا منظر ہوتا؟",
+
+        a:
+        "ایک نئے ملک کی پیدائش، سبز و سفید پرچم، امید سے بھری آنکھیں اور ایک ایسا لمحہ جسے تاریخ کبھی بھلا نہیں سکتی۔"
+
+    },
+
+
+    {
+
+        q:
+        "کیا ایک پرچم صرف کپڑے کا ٹکڑا ہوتا ہے؟",
+
+        a:
+        "نہیں۔ پاکستان کا پرچم ہماری شناخت اور اتحاد کی علامت ہے۔ سبز رنگ اور سفید پٹی مل کر ایک ایسی قوم کی تصویر پیش کرتے ہیں جہاں مختلف لوگ ایک ساتھ رہتے ہیں۔"
+
+    },
+
+
+    {
+
+        q:
+        "اگر پاکستان کی پوری تاریخ کو ایک لفظ میں محسوس کرنا ہو تو وہ لفظ کیا ہوگا؟",
+
+        a:
+        "آزادی۔ کیونکہ آزادی صرف سرحدوں کا نام نہیں؛ یہ اپنی شناخت، اپنے فیصلوں اور اپنے مستقبل کے خواب دیکھنے کا حق بھی ہے۔"
+
+    },
+
+
+    {
+
+        q:
+        "اور اب... آخری راز۔ کیا آپ جاننا چاہتے ہیں کہ سب سے خوبصورت تحفہ کیا ہے؟",
+
+        a:
+        "یہ کوئی چیز نہیں۔ یہ احساس ہے کہ ہم ایک آزاد وطن کا حصہ ہیں — ایک ایسی شناخت جسے ہر نسل کو محبت، اتحاد اور ذمہ داری کے ساتھ آگے بڑھانا ہے۔"
+
+    }
+
+];
+
+
+let current=0;
+
+
+/* =========================================================
+   SHOW MYSTERY
+========================================================= */
+
+function showMystery(){
+
+    const card =
+        document.getElementById("card");
+
+
+    card.style.animation="none";
+
+    void card.offsetWidth;
+
+
+    card.style.animation=
+        "cardIn .9s cubic-bezier(.2,.8,.2,1)";
+
+
+    document
+        .getElementById("number")
+        .textContent=
+        "MYSTERY "+
+        String(current+1)
+        .padStart(2,"0");
+
+
+    document
+        .getElementById("question")
+        .textContent=
+        mysteries[current].q;
+
+
+    document
+        .getElementById("answer")
+        .textContent=
+        mysteries[current].a;
+
+
+    document
+        .getElementById("answer")
+        .classList.remove("show");
+
+
+    document
+        .getElementById("next")
+        .classList.remove("show");
+
+
+    document
+        .getElementById("reveal")
+        .style.display="block";
+
+}
+
+
+/* =========================================================
+   REVEAL ANSWER
+========================================================= */
+
+function revealAnswer(){
+
+    document
+        .getElementById("reveal")
+        .style.display="none";
+
+
+    document
+        .getElementById("answer")
+        .classList.add("show");
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("next")
+            .classList.add("show");
+
+    },700);
+
+
+    createFireworks(3);
+}
+
+
+/* =========================================================
+   NEXT MYSTERY
+========================================================= */
+
+function nextMystery(){
+
+    current++;
+
+
+    if(current>=mysteries.length){
+
+        showFinal();
+
+        return;
+
+    }
+
+
+    showMystery();
+
+}
+
+
+/* =========================================================
+   FINAL SCREEN
+========================================================= */
+
+function showFinal(){
+
+    createFireworks(18);
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("experience")
+            .classList.add("hidden");
+
+    },500);
+
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("final")
+            .classList.add("show");
+
+
+        createFireworks(25);
+
+
+    },1300);
+
+}
+
+
+/* =========================================================
+   FIREWORKS
+========================================================= */
+
+function createFireworks(amount=3){
+
+    const container =
+        document.getElementById("fireworks");
+
+
+    for(let f=0;f<amount;f++){
+
+        const x =
+            100+
+            Math.random()*
+            (window.innerWidth-200);
+
+
+        const y =
+            80+
+            Math.random()*
+            (window.innerHeight*.45);
+
+
+        for(let i=0;i<35;i++){
+
+            const particle =
+                document.createElement("div");
+
+
+            particle.className=
+                "firework";
+
+
+            particle.style.left=
+                x+"px";
+
+
+            particle.style.top=
+                y+"px";
+
+
+            const angle=
+                Math.random()*
+                Math.PI*2;
+
+
+            const distance=
+                50+
+                Math.random()*150;
+
+
+            particle.style.setProperty(
+                "--x",
+                Math.cos(angle)*distance
+            );
+
+
+            particle.style.setProperty(
+                "--y",
+                Math.sin(angle)*distance
+            );
+
+
+            particle.style.background=
+                Math.random()>.4
+                ? "#00ff9d"
+                : "#ffffff";
+
+
+            container.appendChild(particle);
+
+
+            setTimeout(()=>{
+
+                particle.remove();
+
+            },1400);
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   RANDOM FIREWORKS
+========================================================= */
+
+setInterval(()=>{
+
+    const experience =
+        document.getElementById("experience");
+
+
+    if(
+        !experience
+            .classList
+            .contains("hidden")
+    ){
+
+        if(Math.random()<.3){
+
+            createFireworks(1);
+
+        }
+
+    }
+
+},3500);
+
+</script>
+
+</body>
+</html>
